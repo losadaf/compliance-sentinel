@@ -5,6 +5,7 @@
 ![Status](https://img.shields.io/badge/Status-Design%20%26%20Prototyping-blue)
 ![Domain](https://img.shields.io/badge/Domain-MiCA%20%7C%20DORA%20%7C%20EU%20AI%20Act%20%7C%20AML-lightgrey)
 ![Stack](https://img.shields.io/badge/Stack-Python%20%7C%20CrewAI%20%7C%20Pydantic-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
@@ -93,6 +94,12 @@ compliance-sentinel/
 > finished product. It is not legal advice, does not constitute a compliance determination,
 > and is not production-ready. Regulatory interpretation requires qualified counsel and
 > remains the responsibility of the Compliance Officer / DPO / MLRO.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Federico Losada Facente
 
 ---
 
