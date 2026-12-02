@@ -2,7 +2,7 @@
 
 > **Autonomous Multi-Agent Regulatory Horizon-Scanning & Impact Assessment System (PoC)**
 
-![Status](https://img.shields.io/badge/Status-Active%20PoC-blue)
+![Status](https://img.shields.io/badge/Status-Design%20%26%20Prototyping-blue)
 ![Domain](https://img.shields.io/badge/Domain-MiCA%20%7C%20DORA%20%7C%20EU%20AI%20Act%20%7C%20AML-lightgrey)
 ![Stack](https://img.shields.io/badge/Stack-Python%20%7C%20CrewAI%20%7C%20Pydantic-green)
 
@@ -63,6 +63,7 @@ compliance-sentinel/
 ├── docs/
 │   ├── architecture.md             # Detailed agent design & Pydantic schemas
 │   └── regulatory-scope.md         # Statutory mapping (MiCA, DORA, RIA, SEPBLAC)
+│                                   #   RIA = EU AI Act (Reglamento IA)
 ├── examples/
 │   └── sample_alert_report.md      # Sanitized executive output example
 ├── src/
@@ -80,6 +81,16 @@ compliance-sentinel/
 - [ ] Sample executive alert report (`examples/sample_alert_report.md`)
 - [ ] Python PoC implementation with CrewAI & Pydantic
 - [ ] Local LLM integration (Ollama) for air-gapped regulatory analysis
+
+---
+
+## ⚠️ Disclaimer
+
+> [!NOTE]
+> **Proof of Concept.** This repository documents a compliance-engineering design, not a
+> finished product. It is not legal advice, does not constitute a compliance determination,
+> and is not production-ready. Regulatory interpretation requires qualified counsel and
+> remains the responsibility of the Compliance Officer / DPO / MLRO.
 
 ---
 
