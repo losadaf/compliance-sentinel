@@ -78,7 +78,7 @@ compliance-sentinel/
 
 - [x] Functional architecture & multi-agent role definition
 - [x] AI Governance & HITL control framework
-- [ ] Sample executive alert report (`examples/sample_alert_report.md`)
+- [x] Sample executive alert report (`examples/sample_alert_report.md`)
 - [ ] Python PoC implementation with CrewAI & Pydantic
 - [ ] Local LLM integration (Ollama) for air-gapped regulatory analysis
 
