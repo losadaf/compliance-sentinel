@@ -35,6 +35,8 @@ flowchart LR
     E -->|Rejected / Calibrated| D
 ```
 
+Detailed design: [`docs/architecture.md`](docs/architecture.md) · Scope and sources: [`docs/regulatory-scope.md`](docs/regulatory-scope.md)
+
 ### Agent roles
 
 - **Regulatory Scout Agent:** Monitors designated primary sources, extracts metadata (publication date, issuing authority, statutory reference), and discards purely procedural noise.
