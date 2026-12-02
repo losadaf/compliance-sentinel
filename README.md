@@ -35,40 +35,51 @@ flowchart LR
     E -->|Rejected / Calibrated| D
 ```
 
+### Agent roles
+
+- **Regulatory Scout Agent:** Monitors designated primary sources, extracts metadata (publication date, issuing authority, statutory reference), and discards purely procedural noise.
+- **Compliance Analyst Agent:** Maps the extracted text against internal compliance domains (MiCA, DORA, EU AI Act, AML/CFT, GDPR) and identifies affected business lines.
+- **Risk Scorer Agent:** Assigns a preliminary materiality score (Low / Medium / High / Critical) based on enforcement deadlines, sanction exposure, and operational impact.
+
 ---
 
-## 🛡️ AI Governance Controls — Preventing Hallucination in a Regulated Environment
+## ⚖️ AI Governance & Risk Controls
 
-<!-- TODO: Insertar análisis de gobernanza de IA (EU AI Act, ISO/IEC 42001) -->
+*EU AI Act / ISO 42001 Alignment*
 
-> [!WARNING]
-> An LLM that invents a plausible obligation is worse than no tool at all: it creates a
-> false record of compliance. Every control below exists to make that failure mode visible.
+Because Sentinel operates in a regulated GRC environment, the architecture embeds specific safeguards by design:
 
-| # | Control | Mechanism | Failure it prevents |
-|---|---|---|---|
-| 1 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+- **Mandatory Primary-Source Citations:** Every generated brief must reference the exact article, recital, or supervisory guideline. Uncited claims are automatically flagged.
+- **Structured Outputs (Pydantic):** Agents are constrained to deterministic schemas (JSON/Markdown templates) rather than free-form chat responses.
+- **Human-in-the-Loop (HITL):** The system never triggers automated policy changes or external filings. Final materiality validation remains strictly under the Compliance Officer / DPO / MLRO.
+- **Data Sovereignty:** Designed to support local/offline LLM execution (e.g., via Ollama) so sensitive internal risk matrices never leave the organization's perimeter.
 
-<!-- TODO: Insertar tabla completa de controles de gobernanza -->
+---
 
-### Defence in depth
+## 📂 Repository Structure
 
-```mermaid
-%% TODO: Insertar diagrama de defensa en profundidad
+```
+compliance-sentinel/
+├── docs/
+│   ├── architecture.md             # Detailed agent design & Pydantic schemas
+│   └── regulatory-scope.md         # Statutory mapping (MiCA, DORA, RIA, SEPBLAC)
+├── examples/
+│   └── sample_alert_report.md      # Sanitized executive output example
+├── src/
+│   ├── agents/                     # Agent role definitions
+│   └── tasks/                      # Task prompts & validation rules
+└── requirements.txt
 ```
 
 ---
 
 ## 🗺️ Roadmap
 
-- [ ] <!-- TODO: Insertar hitos -->
-
----
-
-## ⚠️ Disclaimer
-
-> [!NOTE]
-> Proof of Concept. Not legal advice, not a compliance determination, not production-ready.
+- [x] Functional architecture & multi-agent role definition
+- [x] AI Governance & HITL control framework
+- [ ] Sample executive alert report (`examples/sample_alert_report.md`)
+- [ ] Python PoC implementation with CrewAI & Pydantic
+- [ ] Local LLM integration (Ollama) for air-gapped regulatory analysis
 
 ---
 
