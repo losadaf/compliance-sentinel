@@ -1,100 +1,77 @@
-# Compliance Sentinel
+# 🛡️ Compliance Sentinel
 
-**Multi-agent AI system for automated regulatory horizon scanning.**
+> **Autonomous Multi-Agent Regulatory Horizon-Scanning & Impact Assessment System (PoC)**
 
-[![Status](https://img.shields.io/badge/status-proof%20of%20concept-yellow)](#roadmap)
-[![Python](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)](#)
-[![License](https://img.shields.io/badge/license-TBD-lightgrey)](#license)
+![Status](https://img.shields.io/badge/Status-Active%20PoC-blue)
+![Domain](https://img.shields.io/badge/Domain-MiCA%20%7C%20DORA%20%7C%20EU%20AI%20Act%20%7C%20AML-lightgrey)
+![Stack](https://img.shields.io/badge/Stack-Python%20%7C%20CrewAI%20%7C%20Pydantic-green)
 
 ---
 
-## Problem
-
-<!-- TODO: Insertar análisis regulatorio -->
-
-A compliance function tracking MiCA, DORA, the EU AI Act and SEPBLAC guidance faces a
-continuous stream of regulatory output. The challenge is not access to information —
-it is **triage, impact assessment and traceability** at a scale human review cannot sustain.
-
-| Dimension | Manual process | Consequence |
-|---|---|---|
-| Volume | Hundreds of pages per month | Analysts read selectively, by necessity |
-| Relevance | Judgement per document | Inconsistent prioritisation across the team |
-| Traceability | Ad-hoc notes | Audit trail reconstructed after the fact |
-| Latency | Weeks between publication and assessment | Obligations identified late |
-
 > [!IMPORTANT]
-> Missing an applicable obligation carries supervisory consequences. Over-collecting
-> carries alert fatigue, which produces the same outcome by a different route.
+> **Executive Summary:** Financial institutions, FinTechs, and Crypto-Asset Service Providers (CASPs) face simultaneous regulatory pressure across **MiCA**, **DORA**, **EU AI Act**, and **AML/CFT (SEPBLAC)** frameworks. **Compliance Sentinel** prototypes a multi-agent workflow designed to automate regulatory horizon scanning, filter out non-material noise, and generate structured, citation-backed impact briefs for Compliance Officers.
 
-<!-- TODO: Insertar métricas de referencia del proceso de horizon scanning -->
+---
 
-## Multi-Agent Architecture
+## 🎯 The Problem
 
-<!-- TODO: Insertar análisis regulatorio del alcance de fuentes -->
+- **Alert Fatigue & False Positives:** Traditional keyword-based regulatory scrapers flood legal and compliance teams with irrelevant updates.
+- **Cross-Framework Silos:** A single regulatory update (e.g., an EBA/ESMA technical standard on ICT risk or crypto-asset custody) often triggers overlapping obligations under DORA, MiCA, and GDPR.
+- **Lack of Auditability:** Standard LLM summaries lack deterministic structure, primary-source traceability, and risk-scoring consistency required for internal audit and supervisory inspections.
+
+---
+
+## 🏗️ Multi-Agent Architecture
+
+Sentinel separates **collection**, **legal mapping**, and **risk scoring** into specialized agent roles to enforce separation of duties and minimize hallucination risks:
 
 ```mermaid
-%% TODO: Insertar diagrama de arquitectura multi-agente
+flowchart LR
+    A[("Official Sources\n(EUR-Lex, ESMA, EBA, SEPBLAC)")] --> B["1. Regulatory Scout Agent\n(Ingestion & Filtering)"]
+    B --> C["2. Compliance Analyst Agent\n(Cross-Framework Mapping)"]
+    C --> D["3. Risk Scorer Agent\n(Materiality & Priority)"]
+    D --> E{"Human-in-the-Loop\n(DPO / MLRO Review)"}
+    E -->|Approved| F[("Structured Alert Report\nMarkdown / JSON")]
+    E -->|Rejected / Calibrated| D
 ```
 
-| Agent | Responsibility | Output |
-|---|---|---|
-| <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+---
 
-Design documents: [`docs/architecture.md`](docs/architecture.md) · [`docs/regulatory-scope.md`](docs/regulatory-scope.md)
+## 🛡️ AI Governance Controls — Preventing Hallucination in a Regulated Environment
 
-## AI Governance Controls (Human-in-the-Loop)
-
-<!-- TODO: Insertar análisis regulatorio (EU AI Act, ISO/IEC 42001) -->
+<!-- TODO: Insertar análisis de gobernanza de IA (EU AI Act, ISO/IEC 42001) -->
 
 > [!WARNING]
-> The system drafts and prioritises. A qualified compliance officer decides. No automated
-> judgement may reach an obligation register without human sign-off.
+> An LLM that invents a plausible obligation is worse than no tool at all: it creates a
+> false record of compliance. Every control below exists to make that failure mode visible.
 
-| Control | Description | Evidence produced |
-|---|---|---|
-| Human-in-the-loop | Every impact assessment requires officer approval | Approval record with rationale |
-| Traceability | No output without citation to source article/paragraph | Source pointer per claim |
-| Explainability | Reasoning chain stored, not only conclusion | Reasoning log |
-| Reversibility | Discarded documents recoverable and justified | Discard log |
-| Data minimisation | No client data enters the pipeline | Architecture review |
+| # | Control | Mechanism | Failure it prevents |
+|---|---|---|---|
+| 1 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+
+<!-- TODO: Insertar tabla completa de controles de gobernanza -->
+
+### Defence in depth
 
 ```mermaid
-%% TODO: Insertar diagrama de flujo de aprobación human-in-the-loop
+%% TODO: Insertar diagrama de defensa en profundidad
 ```
 
-<!-- TODO: Insertar matriz de riesgos de IA y controles ISO/IEC 42001 asociados -->
+---
 
-## Roadmap
+## 🗺️ Roadmap
 
-- [ ] Source connectors (EUR-Lex, ESMA, SEPBLAC)
-- [ ] Relevance classifier baseline
-- [ ] Obligation extraction and mapping
-- [ ] Audit trail and explainability layer
-- [ ] Executive report generator
-- [ ] Evaluation harness (precision / recall on labelled set)
+- [ ] <!-- TODO: Insertar hitos -->
+
+---
+
+## ⚠️ Disclaimer
 
 > [!NOTE]
-> The evaluation harness precedes any accuracy claim. Without a labelled set, performance
-> statements are marketing rather than engineering.
+> Proof of Concept. Not legal advice, not a compliance determination, not production-ready.
 
-<!-- TODO: Insertar criterios de aceptación por hito -->
+---
 
-## Repository layout
+## 📬 Contact
 
-```
-compliance-sentinel/
-├── docs/
-│   ├── architecture.md
-│   └── regulatory-scope.md
-├── src/
-│   ├── agents/
-│   └── tasks/
-├── examples/
-│   └── sample_alert_report.md
-└── requirements.txt
-```
-
-## License
-
-<!-- TODO: Decidir licencia (MIT / Apache 2.0 / propietaria) -->
+**Federico Losada Facente** — [LinkedIn](https://linkedin.com/in/losadafacentef) · [GitHub](https://github.com/losadaf)
