@@ -10,15 +10,20 @@
 ---
 
 > [!IMPORTANT]
-> **Executive Summary:** Financial institutions, FinTechs, and Crypto-Asset Service Providers (CASPs) face simultaneous regulatory pressure across **MiCA**, **DORA**, **EU AI Act**, and **AML/CFT (SEPBLAC)** frameworks. **Compliance Sentinel** prototypes a multi-agent workflow designed to automate regulatory horizon scanning, filter out non-material noise, and generate structured, citation-backed impact briefs for Compliance Officers.
+> **Executive Summary:** A FinTech or a CASP today answers to MiCA, DORA, the EU AI Act and SEPBLAC at the same time. **Compliance Sentinel** prototypes a multi-agent workflow that scans the primary sources, discards what is not material, and produces an impact brief a compliance officer can act on and cite.
 
 ---
 
 ## 🎯 The Problem
 
-- **Alert Fatigue & False Positives:** Traditional keyword-based regulatory scrapers flood legal and compliance teams with irrelevant updates.
-- **Cross-Framework Silos:** A single regulatory update (e.g., an EBA/ESMA technical standard on ICT risk or crypto-asset custody) often triggers overlapping obligations under DORA, MiCA, and GDPR.
-- **Lack of Auditability:** Standard LLM summaries lack deterministic structure, primary-source traceability, and risk-scoring consistency required for internal audit and supervisory inspections.
+- **Alert fatigue.** Keyword scrapers drown the legal and compliance team in updates
+  that do not concern them.
+- **Silos across frameworks.** One EBA/ESMA technical standard on ICT risk or
+  crypto-asset custody can trigger obligations under DORA, MiCA and GDPR at once, and
+  nobody maps them together.
+- **Nothing to show an auditor.** A free-form LLM summary has no deterministic
+  structure, no traceability to the primary source and no consistent scoring — which
+  is exactly what internal audit and a supervisory inspection ask for.
 
 ---
 
